@@ -72,6 +72,7 @@
     (gshared)
     (traits)
     (vector)
+    (rvalue)
     (parameters_)
 ] @keyword
 

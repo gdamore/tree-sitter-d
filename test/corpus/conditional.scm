@@ -111,3 +111,73 @@ unittest
                 (manifest_declarator
                   (identifier)
                   (int_literal))))))))))
+
+================================================================================
+Version and debug specifications use identifiers only (D 2.111 removed integers)
+================================================================================
+
+version = Foo;
+debug = Bar;
+version(unittest) {}
+version(assert) {}
+debug(Foo) {}
+debug {}
+--------------------------------------------------------------------------------
+
+(source_file
+  (version_specification
+    (version)
+    (identifier))
+  (debug_specification
+    (debug)
+    (identifier))
+  (conditional_declaration
+    (condition
+      (version_condition
+        (version)
+        (unittest))))
+  (conditional_declaration
+    (condition
+      (version_condition
+        (version)
+        (assert))))
+  (conditional_declaration
+    (condition
+      (debug_condition
+        (debug)
+        (identifier))))
+  (conditional_declaration
+    (condition
+      (debug_condition
+        (debug)))))
+
+================================================================================
+Integer version/debug are rejected (D 2.111, upstream issue #71)
+================================================================================
+
+version = 1;
+debug = 2;
+version(3) {}
+debug(4) {}
+--------------------------------------------------------------------------------
+
+(source_file
+  (ERROR
+    (version)
+    (int_literal))
+  (conditional_declaration
+    (condition
+      (debug_condition
+        (debug)))
+    (ERROR
+      (int_literal)))
+  (ERROR
+    (version)
+    (int_literal))
+  (conditional_declaration
+    (condition
+      (debug_condition
+        (debug)))
+    (ERROR
+      (int_literal))))
+

@@ -218,6 +218,7 @@
 	(with)
 	(traits)
 	(vector)
+	(rvalue)
 	(parameters_)
 ] @keyword
 

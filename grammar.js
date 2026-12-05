@@ -2501,24 +2501,22 @@ module.exports = grammar({
         seq(
           $.version,
           "(",
-          choice($.int_literal, $.identifier, $.unittest, $.assert),
+          choice($.identifier, $.unittest, $.assert),
           ")",
         ),
       ),
 
+    // integers were removed from version/debug in D 2.111 (deprecated since 2.101)
     version_specification: ($) =>
-      seq($.version, "=", choice($.int_literal, $.identifier), ";"),
+      seq($.version, "=", $.identifier, ";"),
 
     debug_condition: ($) =>
       prec.right(
-        seq(
-          $.debug,
-          optional(seq("(", choice($.int_literal, $.identifier), ")")),
-        ),
+        seq($.debug, optional(seq("(", $.identifier, ")"))),
       ),
 
     debug_specification: ($) =>
-      seq($.debug, "=", choice($.int_literal, $.identifier), ";"),
+      seq($.debug, "=", $.identifier, ";"),
 
     static_if_condition: ($) => seq($.static, $.if, "(", $.expression, ")"),
 

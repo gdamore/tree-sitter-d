@@ -4683,10 +4683,6 @@
         {
           "type": "identifier",
           "named": true
-        },
-        {
-          "type": "int_literal",
-          "named": true
         }
       ]
     }
@@ -4705,10 +4701,6 @@
         },
         {
           "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "int_literal",
           "named": true
         }
       ]
@@ -16482,10 +16474,6 @@
           "named": true
         },
         {
-          "type": "int_literal",
-          "named": true
-        },
-        {
           "type": "unittest",
           "named": true
         },
@@ -16506,10 +16494,6 @@
       "types": [
         {
           "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "int_literal",
           "named": true
         },
         {

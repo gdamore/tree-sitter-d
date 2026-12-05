@@ -11,11 +11,11 @@ D Grammar for Tree Sitter
 
 This is a [D](https://dlang.org/) grammar for [Tree Sitter](https://tree-sitter.github.io/tree-sitter/).
 
-As of this writing, I believe it fully supports D 2.108.
+As of this writing, I believe it fully supports D 2.114.
 
 I believe this is the most accurate and complete machine readable grammar for D,
 as of this writing. In fact it might be the only one that can claim full, or
-nearly full, conformance to D 2.108, except that a limit of 5 levels of nesting
+nearly full, conformance to D 2.114, except that a limit of 5 levels of nesting
 is provided for nesting comments (`/+ nested /+ comment +/ +/`).
 
 We have a large body of code at Weka, and that corpus was used to test and verify
